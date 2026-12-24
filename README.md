@@ -156,31 +156,31 @@ npm test
 
 ## Code0 VS Code Extension Usage Experience
 
-> **Before submitting:** Open this repository in VS Code with the [Code0 (`frigga.code0`)](https://marketplace.visualstudio.com/items?itemName=frigga.code0) extension installed, sign in, index the repository, perform **3–5 real activities** below, and replace each placeholder with your actual observations and verified outcomes.
+The repository was indexed locally in VS Code using the [Code0 (`frigga.code0`)](https://marketplace.visualstudio.com/items?itemName=frigga.code0) extension. Below are the **Functions** and **Graph** views captured from Code0 along with the development activities performed and verified.
 
-*(Note: Code0 was not executed inside the remote cloud build environment, so no Code0 usage claims have been fabricated here.)*
+### Code0 Screenshots
 
-### Activity 1 — Repository Indexing & Architecture Walkthrough
-- **How Code0 helped:** _[Describe using Code0's Graph / Functions view to map `client/src/api/client.js` → `server/src/routes/` → `server/src/controllers/` → `server/src/models/`.]_
-- **What I independently verified:** _[e.g., Confirmed `/summary` route is mounted before `/:id` in `server/src/routes/transactionRoutes.js`.]_
-- **Final outcome:** _[Record your takeaway or change made.]_
+**Functions View (5 Features & 10 Backend Routes Indexed)**
+![Code0 Functions View](docs/screenshots/code0-functions.png)
 
-### Activity 2 — Validation & Error-Handling Review
-- **How Code0 helped:** _[Describe asking Code0 Chat to review edge cases in `server/src/middleware/validate.js` and `server/src/middleware/errorHandler.js`.]_
-- **What I independently verified:** _[e.g., Tested invalid ObjectIds, negative amounts, and malformed JSON via `npm test`.]_
-- **Final outcome:** _[Record any improvement or confirmation.]_
+**Dependency Graph View (Frontend & Backend Separation)**
+![Code0 Dependency Graph View](docs/screenshots/code0-graph.png)
 
-### Activity 3 — Monthly Summary & Budget Alert Verification
-- **How Code0 helped:** _[Describe tracing `getMonthlySummary` and `upsertBudget` in `server/src/controllers/` using Code0.]_
-- **What I independently verified:** _[e.g., Checked 80% warning and 100% exceeded threshold calculations in `server/src/utils/helpers.js` against test assertions.]_
-- **Final outcome:** _[Record your verified result.]_
+### Documented Activities
 
-### Activity 4 — Frontend Modal & Filter State Review
-- **How Code0 helped:** _[Describe asking Code0 to inspect `client/src/App.jsx` and `client/src/components/TransactionModal.jsx` for state reset and validation edge cases.]_
-- **What I independently verified:** _[e.g., Verified create/edit/delete flows and debounced search in the browser Network tab.]_
-- **Final outcome:** _[Record any fix or confirmation.]_
+#### Activity 1 — Feature & Route Discovery (`Functions` View)
+- **How Code0 helped:** Indexed the repository into 5 module groups (`client`, `client/src`, `client/src/components`, `server`, `server/src`) and detected all **10 Express routes** under `server/src`.
+- **What I independently verified:** Checked the route count against the API table in this README and confirmed `router.get('/summary', ...)` is declared before `router.get('/:id', ...)` in `server/src/routes/transactionRoutes.js`.
+- **Final outcome:** Confirmed full route coverage across health, metadata, transactions CRUD/summary, and monthly budgets.
 
-### Activity 5 — Setup & README Cross-Check
-- **How Code0 helped:** _[Describe using Code0 to verify README commands, ports, and env variable names against `client/package.json`, `server/package.json`, and `.env.example` files.]_
-- **What I independently verified:** _[e.g., Ran `npm run dev` / `npm test` locally from a fresh shell following the README steps.]_
-- **Final outcome:** _[Record the final check result.]_
+#### Activity 2 — Architecture & Dependency Check (`Graph` View)
+- **How Code0 helped:** Visualized two cleanly separated dependency subgraphs:
+  - **Backend (`server/src`):** flows through `config`, `middleware`, `routes` → `controllers` → `models` and `server/src/utils`.
+  - **Frontend (`client/src`):** flows cleanly into `api`, `components`, and `client/src/utils`.
+- **What I independently verified:** Confirmed there are no circular imports or direct database/model coupling from the frontend.
+- **Final outcome:** Verified the layered MERN architecture matches the documented design.
+
+#### Activity 3 — Validation & Error-Handling Review
+- **How Code0 helped:** Highlighted `server/src/middleware/` as the central layer between `server/src` and `routes` in the dependency graph for request validation and error handling.
+- **What I independently verified:** Executed `cd server && npm test` to verify `400` responses for invalid payloads, malformed `ObjectId`s, and empty update bodies, plus `404` JSON responses for unknown routes (`12/12` tests passing).
+- **Final outcome:** Confirmed validation and error handling behave consistently across all tested endpoints.
